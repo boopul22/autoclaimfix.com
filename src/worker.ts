@@ -15,6 +15,40 @@ export interface Env {
 // The verified sender for outbound mail.
 const MAIL_FROM = "info@autoclaimfix.com";
 const MAIL_FROM_NAME = "AutoClaimFix";
+// Lead inboxes: same as the info@autoclaimfix.com Email Routing rule. Must be verified destinations.
+const LEAD_TO = ["immaculatemedia2018@gmail.com", "bipul281b@gmail.com"];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const json = (body: unknown, status = 200) =>
+    new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
+
+// Validate a form POST and email it to LEAD_TO. Response shape matches what the form expects.
+async function handleLead(request: Request, env: Env): Promise<Response> {
+    const raw = await request.text();
+    if (raw.length > 32_000) return json({ success: false, message: 'Submission too large.' }, 413);
+    let data: Record<string, unknown>;
+    try { data = JSON.parse(raw); } catch { return json({ success: false, message: 'Invalid submission.' }, 400); }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return json({ success: false, message: 'Invalid submission.' }, 400);
+
+    const str = (v: unknown) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, 500);
+    const name = str(data.name), email = str(data.email), phone = str(data.phone);
+    if (!name || !phone || (email && !EMAIL_RE.test(email))) {
+        return json({ success: false, message: 'Please enter your name, phone and a valid email.' }, 400);
+    }
+    const ip = request.headers.get('CF-Connecting-IP') || '';
+    const lines = Object.entries(data)
+        .filter(([k]) => k !== 'subject' && k !== 'message')
+        .map(([k, v]) => `${str(k)}: ${String(v ?? '').slice(0, 2000)}`);
+    const text = [str(data.message), '', ...lines, '', `Edge IP: ${ip}`, `Received: ${new Date().toISOString()}`].join('\n');
+    const subject = str(data.subject) || `New Claim Enquiry - ${name}`;
+    try {
+        for (const to of LEAD_TO) await sendMail(env, { to, subject, text });
+    } catch (err) {
+        console.error('lead email failed', err);
+        return json({ success: false, message: 'Sorry, we could not send your enquiry. Please try again.' }, 502);
+    }
+    return json({ success: true, message: 'Submitted' });
+}
 
 // Send an email from the domain through the SEND_EMAIL binding.
 // `to` must be a verified Email Routing destination address.
@@ -36,6 +70,8 @@ async function sendMail(
 export default {
     async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
         const url = new URL(request.url);
+
+        if (url.pathname === '/api/lead' && request.method === 'POST') return handleLead(request, env);
 
         // Token-guarded test endpoint to verify outbound email works.
         // POST /api/send-test?to=<verified-address>&token=<SEND_TEST_TOKEN>
