@@ -15,8 +15,10 @@ export interface Env {
 // The verified sender for outbound mail.
 const MAIL_FROM = "info@autoclaimfix.com";
 const MAIL_FROM_NAME = "AutoClaimFix";
-// Lead inboxes: same as the info@autoclaimfix.com Email Routing rule. Must be verified destinations.
-const LEAD_TO = ["immaculatemedia2018@gmail.com", "bipul281b@gmail.com"];
+// Lead inbox. Must be a verified Email Routing destination in this account.
+const LEAD_TO = "immaculateltd2021@gmail.com";
+// Used only if sending to LEAD_TO fails (e.g. not verified yet), so no lead is lost.
+const LEAD_FALLBACK = ["immaculatemedia2018@gmail.com", "bipul281b@gmail.com"];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const json = (body: unknown, status = 200) =>
@@ -42,7 +44,12 @@ async function handleLead(request: Request, env: Env): Promise<Response> {
     const text = [str(data.message), '', ...lines, '', `Edge IP: ${ip}`, `Received: ${new Date().toISOString()}`].join('\n');
     const subject = str(data.subject) || `New Claim Enquiry - ${name}`;
     try {
-        for (const to of LEAD_TO) await sendMail(env, { to, subject, text });
+        try {
+            await sendMail(env, { to: LEAD_TO, subject, text });
+        } catch (err) {
+            console.error('lead email to primary failed, using fallback', err);
+            for (const to of LEAD_FALLBACK) await sendMail(env, { to, subject: `[fallback] ${subject}`, text });
+        }
     } catch (err) {
         console.error('lead email failed', err);
         return json({ success: false, message: 'Sorry, we could not send your enquiry. Please try again.' }, 502);
