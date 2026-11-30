@@ -1,13 +1,17 @@
 {
-  "name": "form",
+  "name": "autoclaimfix-com",
   "compatibility_date": "2026-02-10",
+  "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "single-page-application"
   },
   "main": "src/worker.ts",
   "routes": [
-    { "pattern": "ukclaims.org", "custom_domain": true },
-    { "pattern": "www.ukclaims.org", "custom_domain": true }
+    { "pattern": "autoclaimfix.com", "custom_domain": true },
+    { "pattern": "www.autoclaimfix.com", "custom_domain": true }
+  ],
+  "send_email": [
+    { "name": "SEND_EMAIL" }
   ]
 }
