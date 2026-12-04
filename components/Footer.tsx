@@ -39,7 +39,7 @@ const Footer: React.FC = () => {
           <p className="leading-relaxed max-w-3xl mx-auto">
             You are not required to use our services to file your claim. You can contact the responsible party directly at no cost. If your claim is unsuccessful, you may refer it to the Financial Ombudsman Service or the Financial Services Compensation Scheme free of charge.
           </p>
-          <p>Immaculate Ltd</p>
+          <p>Homecare</p>
           <p>ICO: ZB932467</p>
           <div className="flex flex-wrap justify-center gap-3 mt-2">
             <Link to="/privacy-policy" className="hover:text-brand-400 transition-colors">Cookies Policy</Link>
