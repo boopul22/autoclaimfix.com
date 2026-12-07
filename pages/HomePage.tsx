@@ -257,7 +257,7 @@ const HomePage: React.FC = () => {
                 />
                 <span className="text-xs text-slate-600 leading-snug">
                   <span className="font-bold text-slate-800">I agree to the <Link to="/terms" className="underline hover:text-brand-600">Terms</Link> & <Link to="/privacy-policy" className="underline hover:text-brand-600">Privacy Policy</Link>.</span>{' '}
-                  I consent to my personal details being shared with FCA-authorised claims management companies so that they can contact me by telephone, email, and SMS to discuss a potential claim relating to mis-sold or overcharged vehicle finance, including Discretionary Commission Arrangement (DCA) claims.
+                  I consent to my personal details being shared with FCA-authorised claims management companies so that they can contact me by telephone, email, and SMS to discuss a potential claim relating to mis-sold or overcharged vehicle finance, including Discretionary Commission Arrangement (DCA) claims. We may share your personal information with third parties, including claims management companies and other authorised partners, where relevant to the services you have requested or expressed an interest in.
                 </span>
               </label>
             </div>

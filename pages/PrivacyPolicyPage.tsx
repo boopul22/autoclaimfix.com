@@ -5,7 +5,7 @@ const PrivacyPolicyPage: React.FC = () => {
     <div className="bg-white py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold text-slate-900 mb-2">Privacy Policy</h1>
-        <p className="text-sm text-slate-500 mb-8">Last Updated: April 24, 2026</p>
+        <p className="text-sm text-slate-500 mb-8">Last Updated: December 8, 2026</p>
 
         <div className="prose pbrand-slate max-w-none space-y-6 text-slate-600 leading-relaxed">
           <section>
@@ -55,7 +55,8 @@ const PrivacyPolicyPage: React.FC = () => {
 
           <section>
             <h2 className="text-xl font-semibold text-slate-900 mb-3">5. How We Share Your Data</h2>
-            <p>We share your personal data with the following categories of recipients:</p>
+            <p>We may share your personal information with third parties, including claims management companies and other authorised partners, where relevant to the services you have requested or expressed an interest in.</p>
+            <p className="mt-2">We share your personal data with the following categories of recipients:</p>
             <ul className="list-disc pl-6 space-y-1 mt-2">
               <li><span className="font-bold">FCA-authorised claims management companies and solicitors:</span> including C3Claims, Claim3000, Mis-Sold Finance, Car Finance Claims Experts (a trading style of AM1 Claims Management), Riteway Claims and Mark Leckie T/A PCP Vehicle Claims / PCP4U, for the purpose of assessing whether you may have a claim relating to mis-sold or overcharged motor finance, including Discretionary Commission Arrangement (DCA) claims. These companies may contact you by telephone, email or SMS to discuss your potential claim. A full list of the companies we work with is available on request.</li>
               <li><span className="font-bold">Service providers:</span> hosting, analytics, CRM, telephony and email providers who process data on our behalf as processors under a written contract.</li>
