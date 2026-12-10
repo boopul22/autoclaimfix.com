@@ -17,7 +17,7 @@ const PrivacyPolicyPage: React.FC = () => {
               This Policy is issued in accordance with the UK General Data Protection Regulation (“UK GDPR”), the Data Protection Act 2018 (“DPA 2018”) and the Privacy and Electronic Communications Regulations 2003 (“PECR”). Our services are intended for residents of the United Kingdom only.
             </p>
             <p className="mt-2">
-              <span className="font-bold">Data Controller:</span> Homecare is the data controller responsible for your personal data. ICO Registration No.: ZC184937.
+              <span className="font-bold">Data Controller:</span> ParagonDress Ltd is the data controller responsible for your personal data. ICO Registration No.: ZC184937.
             </p>
           </section>
 
@@ -135,7 +135,7 @@ const PrivacyPolicyPage: React.FC = () => {
             <h2 className="text-xl font-semibold text-slate-900 mb-3">14. Contact Us</h2>
             <p>To exercise your rights, withdraw consent or ask any question about this Policy, please contact:</p>
             <p className="mt-2">
-              <span className="font-bold">Data Controller:</span> Homecare
+              <span className="font-bold">Data Controller:</span> ParagonDress Ltd
             </p>
             <p>
               <span className="font-bold">Email:</span> <a href="mailto:info@autoclaimfix.com" className="text-brand-600 hover:underline">info@autoclaimfix.com</a>
